@@ -1,6 +1,10 @@
+using WebApi.Settings;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+builder.Services.Configure<RootValues>(builder.Configuration.GetSection("RootValues"));
+builder.Services.Configure<List<RootObject>>(builder.Configuration.GetSection("RootObjectArray"));
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

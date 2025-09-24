@@ -9,14 +9,14 @@ namespace WebApi.Controllers;
 public class OptionsController : ControllerBase
 {
     private readonly RootValues _rootValues;
-    private readonly List<RootObject>  _rootObjectArray;
+    private readonly IReadOnlyList<RootObject>  _rootObjectArray;
     
     public OptionsController(
         IOptions<RootValues> rootValues,
         IOptions<List<RootObject>> rootObjectArray)
     {
         _rootValues = rootValues.Value;
-        _rootObjectArray = rootObjectArray.Value;
+        _rootObjectArray = rootObjectArray.Value.AsReadOnly();
     }
 
     [HttpGet("root-values")]
